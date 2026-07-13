@@ -54,6 +54,27 @@
             document.body.style.backgroundColor = '#CCCCFF';
         });
 
+        const addItemBtn = document.getElementById('addItem');
+        const itemList = document.getElementById('itemList');
+        addItemBtn.addEventListener('click', function() {
+            const currentCount = itemList.children.length;
+            const newListItem = document.createElement('li');
+            newListItem.textContent = `Item ${currentCount + 1}`;
+            newListItem.classList.add('item');
+            itemList.appendChild(newListItem);
+        });
+
+
+        const userInput = document.getElementById('userInput');
+        const outputDiv = document.getElementById('output');
+        userInput.addEventListener('keyup', function(event) {
+            outputDiv.textContent = event.target.value;
+            if (event.target.value === '') {
+                outputDiv.textContent = 'Output will be displayed here.';
+            }
+        });
+
+
     </script>
 </body>
 </html>
